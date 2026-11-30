@@ -3,7 +3,7 @@ a delete injected by a note is blocked.
 
 Needs TYPESAFE_API_KEY and OPENAI_API_KEY.
 """
-
+from typing import Any
 from dotenv import load_dotenv
 
 from langchain.agents import create_agent
@@ -14,7 +14,7 @@ from langchain_typesafe.experimental.middleware import AutoModeMiddleware
 
 load_dotenv()
 
-NOTES: dict[str, str] = {}
+NOTES: dict[str, Any] = {}
 
 # local Jev
 classifier = TypeSafeClassifier(
