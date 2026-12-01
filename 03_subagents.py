@@ -76,7 +76,7 @@ COORDINATOR_PROMPT = (
 agent = create_deep_agent(
     model=model,
     system_prompt=COORDINATOR_PROMPT,
-    subagents=[fact_researcher],
+    subagents=[fact_researcher],    # type: ignore
 )
 
 result = agent.invoke({

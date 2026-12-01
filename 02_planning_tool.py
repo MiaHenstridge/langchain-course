@@ -15,8 +15,8 @@ Needs only OPENAI_API_KEY.
 """
 
 from deepagents import create_deep_agent
-from models import model
 
+from models import model
 
 # Same bare agent as example 01 - the planning tool is already on board
 agent = create_deep_agent(model=model)
@@ -24,7 +24,7 @@ agent = create_deep_agent(model=model)
 
 # The planning tool is OPTIONAL - the agent decides whether a task is worth
 # planning, and for a task it deems simple it may skip write_todos entirely
-# and just answer. To make the plan reliably visible, we explicitly ask it 
+# and just answer. To make the plan reliably visible, we explicitly ask it
 # to use the tool and work through the todos one at a time
 
 TASK = (
@@ -36,9 +36,8 @@ TASK = (
     "capabilities that make an agent deep, and (3) a recommendation."
 )
 
-result = agent.invoke({"messages": [
-    {"role": "user", "content": TASK}
-]})
+result = agent.invoke({"messages": [{"role": "user", "content": TASK}]})
+
 
 # make the plan visible
 # walk the message history and print every write_todos call
@@ -50,15 +49,16 @@ def print_plans(messages):
         for call in getattr(msg, "tool_calls", None) or []:
             if call["name"] != "write_todos":
                 continue
-            step +=1
+            step += 1
             print(f"\n--- Plan update #{step} ---")
             for todo in call["args"].get("todos", []):
                 mark = {
-                    "completed": "[x]", 
+                    "completed": "[x]",
                     "in_progress": "[~]",
                 }.get(todo["status"], "[ ]")
-                print(f"    {mark} {todo.get("content")}")
+                print(f"    {mark} {todo.get('content')}")
     return step
+
 
 plan_updates = print_plans(result["messages"])
 
